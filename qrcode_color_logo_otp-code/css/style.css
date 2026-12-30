@@ -279,11 +279,11 @@ textarea {
 }
 
 .logo-preview img {
-    width: 32px;
-    height: 32px;
+    max-width: 48px;
+    max-height: 32px;
+    width: auto;
+    height: auto;
     object-fit: contain;
-    border-radius: 4px;
-    border: 1px solid var(--border);
 }
 
 .range-wrap {
