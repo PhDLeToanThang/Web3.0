@@ -135,7 +135,7 @@ Upload toàn bộ thư mục lên bất kỳ web server nào (Apache, Nginx, IIS
 
 - **Error Correction Level H** (cao nhất) được sử dụng mặc định, cho phép logo che phủ ~25% diện tích mà vẫn quét được.
 - Nên chọn màu **foreground tối** và **background sáng** để tương phản tốt, đảm bảo scan được.
-- Logo được tự động cắt tròn và viền trắng để nổi bật trên nền QR.
+- Logo được tự động căn giữa và co giãn theo đúng tỉ lệ gốc (không cắt tròn hay bo viền).
 
 ---
 

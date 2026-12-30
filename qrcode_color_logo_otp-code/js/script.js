@@ -283,22 +283,26 @@
                 const reader = new FileReader();
                 reader.onload = function (e) {
                     img.onload = function () {
-                        const logoSize = Math.floor(actualSize * 0.25);
-                        const logoX = Math.floor((actualSize - logoSize) / 2);
-                        const logoY = Math.floor((actualSize - logoSize) / 2);
+                        const padding = 4;
+                        const { x, y, width, height } = calculateLogoBounds(
+                            actualSize,
+                            img.naturalWidth,
+                            img.naturalHeight
+                        );
 
-                        ctx.save();
-                        ctx.beginPath();
-                        ctx.arc(logoX + logoSize / 2, logoY + logoSize / 2, logoSize / 2 + 4, 0, Math.PI * 2);
                         ctx.fillStyle = bg;
-                        ctx.fill();
-                        ctx.beginPath();
-                        ctx.arc(logoX + logoSize / 2, logoY + logoSize / 2, logoSize / 2, 0, Math.PI * 2);
-                        ctx.clip();
-                        ctx.drawImage(img, logoX, logoY, logoSize, logoSize);
-                        ctx.restore();
+                        ctx.fillRect(
+                            x - padding,
+                            y - padding,
+                            width + padding * 2,
+                            height + padding * 2
+                        );
+                        ctx.drawImage(img, x, y, width, height);
 
                         finish(actualSize, moduleCount, text);
+                    };
+                    img.onerror = function () {
+                        showToast('Failed to load logo image', 'error');
                     };
                     img.src = e.target.result;
                 };
@@ -310,6 +314,21 @@
             showToast('Error generating QR code: ' + err.message, 'error');
             console.error(err);
         }
+    }
+
+    /**
+     * Compute centered, aspect-ratio-preserving bounds for an overlaid logo.
+     */
+    function calculateLogoBounds(canvasSize, naturalWidth, naturalHeight) {
+        const maxLogoSize = Math.floor(canvasSize * 0.25);
+        const srcWidth = naturalWidth > 0 ? naturalWidth : maxLogoSize;
+        const srcHeight = naturalHeight > 0 ? naturalHeight : maxLogoSize;
+        const scale = Math.min(maxLogoSize / srcWidth, maxLogoSize / srcHeight);
+        const width = Math.max(1, Math.round(srcWidth * scale));
+        const height = Math.max(1, Math.round(srcHeight * scale));
+        const x = Math.floor((canvasSize - width) / 2);
+        const y = Math.floor((canvasSize - height) / 2);
+        return { x, y, width, height };
     }
 
     function finish(actualSize, moduleCount, text) {
